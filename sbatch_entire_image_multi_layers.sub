@@ -1,0 +1,47 @@
+#!/bin/bash -l
+
+#SBATCH -A partner
+#SBATCH --constraint=G
+#SBATCH --nodes=1 --gpus-per-node=1 --ntasks=16
+#SBATCH --time=12:15:00
+#SBATCH --mem-per-cpu=4G
+#SBATCH --output=./z_out_%j.txt
+
+###############################################
+source ~/nni.env
+
+#Choose constraint from G, E
+#ntasks = trial_concurrency*4
+
+#module list
+#echo
+
+###############################################
+unset CUDA_VISIBLE_DEVICES
+gpuName="$(nvidia-smi --query-gpu="gpu_name" --format=csv,noheader,nounits -i 0)"
+echo "$(date) - Training started on host ${HOSTNAME} on an ${gpuName}"
+echo
+
+#########################################################################
+#Track GPU load
+#monitor gpu percent --csv >z_out_gpu-percent.csv &
+#GPU_PID=$!
+monitor gpu memory --csv >z_out_gpu-memory.csv &
+GPU_PID=$!
+
+#Track CPU load
+#monitor cpu percent --csv >z_out_cpu-percent.csv &
+#CPU_PID=$!
+monitor cpu memory --actual --human-readable --csv >z_out_cpu-memory.csv &
+CPU_PID=$!
+
+#########################################################################
+#Executing the Python 
+configFile="config_entire_image_multi_layers.py"
+python3 ${configFile}
+
+#########################################################################
+# shut down the resource monitors
+kill -s INT $GPU_PID $CPU_PID
+
+echo "Sub file fully executed"
