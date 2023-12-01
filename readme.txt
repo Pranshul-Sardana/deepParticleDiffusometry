@@ -23,3 +23,6 @@ The main_entire_image files contain the training, validation loops, and the util
 
 Testing:
 The testing scripts are named as inference to avoid confusion with any scripts that were intermediate and not used for final results. These files require the right save folder from the training main_entire_image file. These files produce output graphs and excel in the same folder as the nni save folder. Once can use these files in desired operation mode with minimum changes. Mostly only get_params function needs to be changed.
+
+Benchmarking:
+The Benchmarking folder contains all three benchmarking implementations done for the DPD paper
