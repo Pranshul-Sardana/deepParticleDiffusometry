@@ -1,3 +1,12 @@
+This is the code for the Deep Particle Diffusometry paper: [Add Link once published]
+
+Sample datasets used in the study can be visualized here: https://engineering.purdue.edu/microfluidics/DPDWebsite.html
+The datasets used in the study can be found here: https://osf.io/j2xwa/
+
+Connect to Pranshul Sardana via LinkedIn: https://www.linkedin.com/in/pranshulsardana/
+Pranshul Sardana's Google Scholar: https://tinyurl.com/psardanaPublications
+Steve Wereley's Google Scholar: https://tinyurl.com/swereleyPublications
+
 The general structure for the code has:
 1. sbatch_ files
 2. config_ files
