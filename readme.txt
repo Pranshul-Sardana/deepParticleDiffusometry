@@ -1,7 +1,18 @@
-This is the code for the Deep Particle Diffusometry paper: [Add Link once published]
+This is the code for the Deep Particle Diffusometry paper: https://iopscience.iop.org/article/10.1088/1361-6501/ad108b
 
 Sample datasets used in the study can be visualized here: https://engineering.purdue.edu/microfluidics/DPDWebsite.html
 The datasets used in the study can be found here: https://osf.io/j2xwa/
+
+Please cite the paper when using the code or the dataset:
+@article{Sardana2023,
+   title = {Deep Particle Diffusometry: Using deep learning to measure diffusion coefficient from particle images},
+   author = {Pranshul Sardana and Steven T Wereley},
+   journal = {Measurement Science and Technology},
+   volume={35},
+   number={3},
+   year = {2023},
+   publisher = {IOP Publishing}
+}
 
 Connect to Pranshul Sardana via LinkedIn: https://www.linkedin.com/in/pranshulsardana/
 Pranshul Sardana's Google Scholar: https://tinyurl.com/psardanaPublications
